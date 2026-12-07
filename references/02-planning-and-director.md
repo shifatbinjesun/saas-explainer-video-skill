@@ -8,7 +8,7 @@
 01_RESEARCH  02_REFERENCE  03_SCRIPT  04_STORYBOARD  05_PRODUCTION/film (EN) + film_bn (BN)
 06_AUDIO (build_sound.py, bn/)  07_QA  08_DELIVERY/preview + final  work/ (scripts, art)
 ```
-- State the cost estimate (as a percentage of the weekly limit) and the plan in a few lines, then start.
+- State the cost and time estimate and the plan in a few lines, then start.
 
 ## 2. Research and look
 - Find references for premium 3D SaaS explainers (Apple-style product films, Stripe/Revolut card films). Note the camera language, palette and type.

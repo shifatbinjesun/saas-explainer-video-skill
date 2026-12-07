@@ -1,0 +1,7 @@
+numpy
+scipy
+soundfile
+librosa
+Pillow
+pymupdf
+faster-whisper

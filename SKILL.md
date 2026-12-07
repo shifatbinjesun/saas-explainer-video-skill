@@ -1,6 +1,6 @@
 ---
 name: saas-explainer-video
-description: Make a premium 3D SaaS / product explainer film (16:9, 4K) in HyperFrames + Three.js, with exact brand artwork, crystal-clear 3D, text that never sits on elements, word-synced motion, an original SFX layer, leveled voice and English + Bangla versions. Use for any SaaS, app, NFC card, fintech or product explainer, launch film or ad that is built in code (not stock templates), and whenever the user says "SaaS explainer", "explainer film", "3D explainer", "product film", "make the Bangla version", or invokes this skill by name. Encodes every correction the user gave on the All Sheba "ONE CARD. A CONNECTED WORLD." project.
+description: Make a premium 3D SaaS / product explainer video (16:9, up to 4K) in code with HyperFrames and Three.js - exact brand artwork, crystal-clear 3D, text that never sits on elements, word-synced motion, synthesised sound effects, a leveled voiceover and optional localised versions (for example Bangla). Use for any SaaS, app, fintech, NFC card or product explainer, launch film or ad built in code rather than stock templates, and whenever the user says "SaaS explainer", "explainer video", "3D explainer", "product film", "launch video", "make a language version", or names this skill. Built from the All Sheba "ONE CARD. A CONNECTED WORLD." production and every correction made on it.
 ---
 
 # SaaS Explainer Video (3D engine film)
@@ -26,8 +26,8 @@ Scripts are in `scripts/`, code templates in `templates/`, and before/after exam
 ## Standing rules (never break these)
 
 **Working with the user**
-1. Keep answers short. Before any task, state the approximate cost as a percentage of the weekly limit. Ask before heavy usage.
-2. If the user writes "Jisan", load the Jisan core memory and act on it.
+1. Keep answers short. Before a heavy task (long renders, paid generation), state the rough cost and time and ask first.
+2. Follow the user's own memory, style guide or house rules when they exist; they override these defaults.
 3. Keep the user's exact wording for every line they dictate. Suggest changes, and apply them only after a yes.
 4. Deliver the video and visible progress. Don't write handoff or report documents unless asked.
 5. Don't download files unless asked. Don't regenerate in loops: one fix attempt per complaint, then show the result.
@@ -49,7 +49,7 @@ Scripts are in `scripts/`, code templates in `templates/`, and before/after exam
 
 ## Workflow
 
-1. **Intake.** Read the directive, brand files (.ai, .pdf) and reference videos. Extract the facts, products and claims. Load memory (Jisan, the QC checklist, Bangla rules).
+1. **Intake.** Read the directive, brand files (.ai, .pdf) and reference videos. Extract the facts, products and claims. Load any project memory or style guide (QC checklist, language rules).
 2. **Research and look.** Get references for a premium 3D explainer and pick a project-specific palette, type and set. Show a direction board.
 3. **Voice first.** Transcribe the VO in chunks with word timings. Find the music BPM and bar grid. Write the **director's plan**: acts, a rhythm map (where it's slow and where it's fast), and a shot list with in and out times, VO words, source, motion, transition and text (EN + BN). Get the user's approval.
 4. **Assets.** Extract card faces and the logo from the vector files at 900 dpi. Get 3D icons as SVG and extrude them. Generate Flow stills or videos only where the engine can't do the job, and only within the approved budget.

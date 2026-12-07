@@ -20,10 +20,10 @@
 - `ffmpeg-video-ops`: encode, loudness, re-mux and frame extraction patterns.
 - `allsheba-house-style`: the brand's tone and Bangla rules.
 - `ai-video-storyboard`, `video`: shot planning and Flow prompts.
-- Memory: Jisan, `video-qc-checklist`, `bangla-text-safety-rules`, `bangla-font-library`, `hybrid-engine-flow-director`, `flow-video-credits-x1`, `approve-stills-before-video`, `stop-when-good-enough`, `elevenlabs-emotion-tags`, `research-real-assets-always`, `no-default-themes-backgrounds`.
+- Memory (optional): keep a QC checklist, language and font rules, a generation budget rule ("approve stills before video, x1 per clip") and a "stop when good enough" rule in your Claude memory so they apply to every project.
 
 ## MCPs and apps
-- **Built-in browser:** Google Flow (labs.google) for stills and short Veo clips; the user signs in. Also used to create the GitHub repo.
+- **Built-in browser:** Google Flow (labs.google) for stills and short Veo clips; the user signs in.
 - **Blender MCP:** available for real 3D models and renders when a GLB or PBR asset is needed (not needed here: everything was modelled in Three.js).
 - **Premiere MCP bridge:** available for editorial work in Premiere if the user asks (not used here).
 

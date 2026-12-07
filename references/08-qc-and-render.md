@@ -37,4 +37,4 @@ $cmd='cmd /c "cd /d <project> && npx hyperframes@0.9.15 render . -q delivery --r
 4. Deliver to `08_DELIVERY/final/<NAME>_4K.mp4` and send the file.
 
 ## Memory
-Add any new rule the user teaches to the QC checklist memory immediately, with the date, the user's words, and how to apply it.
+Add any new rule the user teaches to your QC checklist (memory or project notes) immediately, with the date, the user's words, and how to apply it.
