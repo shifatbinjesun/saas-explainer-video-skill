@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- TEMPLATE: HyperFrames composition shell used by the All Sheba explainer.
+     Layers (z): 3D canvas (#gl) < plates 1 < thread 4 < text clips 5 < ice dissolve 6 < iris 8 < end card 9.
+     For a language version add window.__B2E (target->EN time warp) in <head> and keep data-ens / data-end-en on clips. -->
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/js/thread.js"></script>
+<script type="importmap">{"imports":{"three":"./assets/lib/three.module.min.js","three/addons/":"./assets/lib/jsm/"}}</script>
+<style>
+@font-face{font-family:Geist;src:url("assets/fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:GeistMono;src:url("assets/fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900}
+/* Bangla: one family, Bold for UI (<=700) and ExtraBold for headlines (>=701) */
+@font-face{font-family:KohinoorBN;src:url("assets/fonts/NotoSansBengali-Bold.ttf");font-weight:100 700}
+@font-face{font-family:KohinoorBN;src:url("assets/fonts/NotoSansBengali-ExtraBold.ttf");font-weight:701 900}
+:root{--navy:#0A1430;--royal:#1F49D8;--electric:#2F8BFF;--porcelain:#F4F7FC;--grey:#C9D3E3;--mint:#22C58B}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#F4F7FC}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#F4F7FC}
+#gl{position:absolute;inset:0;width:1920px;height:1080px}
+.clip{position:absolute;inset:0;pointer-events:none}
+.t{position:absolute;font-family:Geist,KohinoorBN,sans-serif;font-weight:600;letter-spacing:-0.025em;line-height:1.12;white-space:nowrap}
+.t .w{display:inline-block;will-change:transform,opacity,filter}
+.ink{color:var(--navy)} .lite{color:#fff} .blue{color:var(--electric)} .royal{color:var(--royal)}
+.mono{font-family:GeistMono,monospace;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.c{left:0;right:0;text-align:center}
+.sub{font-weight:450;letter-spacing:-0.01em}
+#iris{position:absolute;left:50%;top:50%;width:400px;height:250px;border-radius:24px;box-shadow:0 0 0 3000px #fff;transform:translate(-50%,-50%);opacity:0}
+#irisfill{position:absolute;inset:0;background:#fff;opacity:0}
+.logo{position:absolute}
+.plate{overflow:hidden;z-index:1}
+.plate-v{z-index:1;width:1920px;height:1080px;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+.plate img,.plate video{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+.clip:has(.t),.clip:has(.chip){z-index:5}
+#irisWrap{z-index:8} #fin{z-index:9}
+.chip{position:absolute;left:150px;top:160px;font-family:Geist,KohinoorBN,sans-serif;font-weight:750;font-size:96px;letter-spacing:0;line-height:1.45;color:var(--navy);white-space:nowrap}
+#threadWrap{z-index:4} #thread{position:absolute;left:0;top:0;width:0;height:0;opacity:0}
+.bold{font-weight:750;letter-spacing:-.04em}
+.cw{display:inline-block;will-change:transform,opacity,filter}
+.kick{font-family:GeistMono,monospace;font-weight:500;font-size:28px;letter-spacing:.16em;text-transform:uppercase;color:var(--royal)}
+.bn{font-weight:800;letter-spacing:0 !important;text-transform:none !important}
+.bnk{font-family:KohinoorBN,sans-serif !important;font-size:34px !important;font-weight:600 !important;letter-spacing:0 !important;text-transform:none !important}
+.end-row{font-family:GeistMono,monospace;font-weight:500;font-size:28px;letter-spacing:.08em;color:#33406A}
+</style>
+</head>
+<body>
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="65.0" data-width="1920" data-height="1080">
+<canvas id="gl" width="1920" height="1080"></canvas>
+
+<!-- text clip: words reveal on their spoken time (data-t), line exits at data-out (before any object enters the lane) -->
+<div class="clip" id="tx1" data-start="0.0" data-duration="6.3" data-track-index="2">
+  <div class="t ink c" style="top:842px;font-size:58px" data-out="4.35">
+    <span class="w" data-t="0.3">Your&nbsp;identity</span><span style="display:inline-block;width:.85em"></span><span class="w" data-t="1.5">Your&nbsp;healthcare</span>
+  </div>
+</div>
+<!-- Bangla line: class bn (ExtraBold, no letter-spacing), whole words only, no dari/comma, line-height 1.45 for two lines -->
+<div class="clip" id="tx2" data-start="19.2" data-duration="3.6" data-track-index="2">
+  <div class="t ink" style="left:150px;top:420px;font-size:64px;line-height:1.45" data-out="22.66"><span class="w bn" data-t="21.3">রিপ্রিন্টের</span><br><span class="w blue bn" data-t="21.42">প্রয়োজন&nbsp;নেই</span></div>
+</div>
+
+<div class="clip" id="threadWrap" data-start="0" data-duration="65.0" data-track-index="5"><div id="thread"></div></div>
+<!-- ice dissolve layer ABOVE text: hides every cut -->
+<div class="clip" id="dipWrap" data-start="0" data-duration="65.0" data-track-index="6" style="z-index:6"><div id="dip" style="position:absolute;inset:0;background:#EEF3FB;opacity:0"></div></div>
+<audio id="mix" class="clip" src="assets/audio/mix_master.wav" data-start="0" data-duration="65.0" data-volume="1" data-track-index="10"></audio>
+</div>
+<script>
+(function(){
+  const tl=gsap.timeline({paused:true});
+  document.querySelectorAll('.clip').forEach(clip=>{
+    const cs=+(clip.dataset.ens||clip.dataset.start)||0;
+    clip.querySelectorAll('.t').forEach(line=>{
+      line.querySelectorAll('.w').forEach(w=>{
+        const at=(+w.dataset.t)-cs-0.06;
+        if(w.classList.contains('ch')){const txt=w.textContent;w.textContent='';[...txt].forEach(ch=>{const e=document.createElement('span');e.className='cw';e.textContent=ch;w.appendChild(e);});
+          tl.fromTo(w.querySelectorAll('.cw'),{opacity:0,yPercent:40,rotateX:-50,filter:'blur(4px)'},{opacity:1,yPercent:0,rotateX:0,filter:'blur(0px)',duration:.46,ease:'expo.out',stagger:.028,immediateRender:true},cs+Math.max(0,at));return;}
+        const fs=parseFloat(getComputedStyle(w).fontSize)||60;tl.fromTo(w,{opacity:0,y:Math.min(40,Math.max(10,fs*.33)),filter:'blur(6px)'},{opacity:1,y:0,filter:'blur(0px)',duration:0.42,ease:'expo.out',immediateRender:true},cs+Math.max(0,at));
+      });
+      if(line.dataset.out){tl.to(line,{opacity:0,y:-12,filter:'blur(4px)',duration:0.24,ease:'power2.in'},+line.dataset.out-0.24);}
+    });
+  });
+  document.querySelectorAll('.plate,.plate-v').forEach(pl=>{const im=pl.classList.contains('plate-v')?pl:pl.querySelector('img');const k=(im.dataset.kb||'1,1.06,0,0').split(',').map(Number);const st=+pl.dataset.ens,du=+pl.dataset.endEn-st;
+    tl.fromTo(im,{scale:k[0],x:k[2],y:k[3]},{scale:k[1],x:k[2]*.97,y:k[3]*.97,duration:du,ease:'none',immediateRender:true},st);
+    tl.fromTo(pl,{opacity:0},{opacity:1,duration:.001,ease:'none',immediateRender:true},st);
+  if(pl.dataset.whip)tl.fromTo(pl,{xPercent:14,filter:'blur(10px)'},{xPercent:0,filter:'blur(0px)',duration:.16,ease:'expo.out',immediateRender:false},st);});
+  document.querySelectorAll('.chip').forEach(c=>{const st=+c.parentElement.dataset.ens;tl.fromTo(c,{opacity:0,x:-24,filter:'blur(3px)'},{opacity:1,x:0,filter:'blur(0px)',duration:.18,ease:'expo.out',immediateRender:true},st);});
+  // iris: card-shaped window collapses from beyond frame to card size, then fills
+  tl.fromTo('#iris',{width:5200,height:3250,borderRadius:300,opacity:1},{width:520,height:326,borderRadius:26,opacity:1,duration:0.85,ease:'power3.inOut'},52.95);
+  tl.fromTo('#irisfill',{opacity:0},{opacity:1,duration:0.18,ease:'power2.in'},53.72);
+  tl.to('#irisWrap',{opacity:0,duration:0.5,ease:'sine.inOut'},54.0);
+  tl.fromTo('#mark',{opacity:0,scale:0.82,y:24,filter:'blur(8px)'},{opacity:1,scale:1,y:0,filter:'blur(0px)',duration:0.8,ease:'expo.out'},53.86);
+  tl.fromTo('#wordmark',{opacity:0,y:16,filter:'blur(6px)'},{opacity:1,y:0,filter:'blur(0px)',duration:0.7,ease:'expo.out'},54.5);
+  tl.fromTo('#sheen',{backgroundPosition:'100% 0'},{backgroundPosition:'0% 0',duration:.9,ease:'power2.inOut',immediateRender:true},54.95);
+  tl.fromTo('#sheen',{backgroundPosition:'100% 0'},{backgroundPosition:'0% 0',duration:.9,ease:'power2.inOut',immediateRender:false},60.3);
+  
+  tl.fromTo('#endrow',{opacity:0,y:10},{opacity:1,y:0,duration:0.7,ease:'expo.out'},59.9);
+  // soft ice dissolves over every scene change: [fade-in start, fully covered, uncover, clear]
+  [[6.16,6.32,6.74,6.98],[12.2,12.28,12.38,12.5],[22.7,22.86,23.02,23.22],[29.98,30.12,30.62,30.86],[39.26,39.4,39.6,39.8],[53.3,53.44,53.6,53.82]].forEach(([a,b,c,d])=>{tl.fromTo('#dip',{opacity:0},{opacity:1,duration:b-a,ease:'sine.inOut',immediateRender:false},a);tl.to('#dip',{opacity:0,duration:d-c,ease:'sine.inOut'},c);});
+  if(window.buildThread)window.buildThread(tl);
+  window.__timelines=window.__timelines||{};window.__timelines.main=tl;
+  /* Language version: build tl in EN time, then
+     const W=gsap.timeline({paused:true});const px={v:0};
+     W.to(px,{v:1,duration:BN_DUR,ease:'none',onUpdate:()=>tl.seek(window.__B2E(W.time()),false)},0);
+     window.__tlEN=tl; window.__timelines.main=W;  */
+})();
+</script>
+<script type="module" src="assets/js/film.js"></script>
+</body></html>
